@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GAME MAX – Your personal AI dating strategist | Early access</title>
+<meta name="description" content="GAME MAX is an AI dating strategist that helps you master conversations, understand attraction and improve your profile. Join the early access list for founding-member benefits.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="GAME MAX – Stop guessing. Start understanding the game.">
+<meta property="og:description" content="Your personal AI dating strategist. Join the early access list.">
+<meta property="og:image" content="logo.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23000'/%3E%3Ctext x='16' y='23' font-size='20' font-weight='800' font-style='italic' text-anchor='middle' fill='%23b9a4ff' font-family='Arial'%3EG%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#000;--ink:#f5f5f7;--mute:#8d8d96;--line:rgba(255,255,255,.12);--panel:#0b0b0d;--iris:linear-gradient(110deg,#7fd8ff,#b9a4ff 35%,#ffb3e1 68%,#ffe0b8);--sys:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 1rem/1.6 var(--sys);-webkit-font-smoothing:antialiased;padding-bottom:env(safe-area-inset-bottom)}
+a{color:inherit}
+.w{width:min(1120px,100% - 2.5rem);margin-inline:auto}
+section{padding:clamp(4rem,9vw,7rem) 0}
+h1,h2,h3{font-weight:800;font-style:italic;letter-spacing:-.03em;line-height:1.05}
+h1{font-size:clamp(2.5rem,7.2vw,4.7rem)}
+h2{font-size:clamp(1.9rem,4.6vw,3.1rem);max-width:20ch}
+.lead{color:var(--mute);font-size:clamp(1.02rem,2vw,1.2rem);max-width:46ch}
+:focus-visible{outline:2px solid #b9a4ff;outline-offset:3px}
+/* nav */
+.nav{display:flex;justify-content:space-between;align-items:center;padding:calc(1.1rem + env(safe-area-inset-top)) 0 1.1rem}
+.nav img{height:22px;width:auto;display:block}
+.pill{display:inline-flex;gap:.5rem;align-items:center;font-size:.8rem;font-weight:600;border:1px solid var(--line);border-radius:99px;padding:.35rem .8rem;color:#d8d8de}
+.pill i{width:7px;height:7px;border-radius:50%;background:#7fd8ff;box-shadow:0 0 10px #7fd8ff}
+/* hero */
+.hero{padding-top:clamp(1.5rem,4vw,3rem)}
+.hero .w{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center}
+.hero h1{margin-bottom:1.2rem}
+.hero .lead{margin-bottom:2rem}
+.fine{color:var(--mute);font-size:.88rem;margin-top:.9rem}
+/* form */
+.signup{display:grid;gap:.7rem;max-width:32rem}
+.row{display:flex;gap:.6rem}
+.signup input[type=email]{flex:1;min-width:0;height:54px;border-radius:14px;border:1px solid var(--line);background:#0f0f12;color:var(--ink);padding:0 1.1rem;font:inherit}
+.signup input[type=email]::placeholder{color:#6c6c75}
+.signup input[type=email]:focus{border-color:#b9a4ff;outline:none;box-shadow:0 0 0 3px rgba(185,164,255,.25)}
+.btn,.signup button{height:54px;border:0;border-radius:14px;background:#fff;color:#000;font:800 .88rem var(--sys);letter-spacing:.04em;padding:0 1.4rem;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;transition:transform .15s,background .15s}
+.btn:hover,.signup button:hover{background:#e9e4ff}
+.btn:active,.signup button:active{transform:scale(.98)}
+.signup button:disabled{opacity:.6;cursor:wait}
+.ck{display:flex;gap:.6rem;align-items:flex-start;font-size:.8rem;color:var(--mute);line-height:1.45;cursor:pointer}
+.ck input{margin-top:.15rem;accent-color:#b9a4ff;width:16px;height:16px;flex:none}
+.hp{position:absolute;left:-9999px;opacity:0}
+.msg{font-size:.88rem;min-height:1.2em}
+.msg.err{color:#ff9aa8}
+.done{max-width:32rem;border:1px solid var(--line);border-radius:18px;padding:1.4rem;background:var(--panel)}
+.done h3{font-size:1.5rem;margin-bottom:.5rem;background:var(--iris);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.2em}
+.done p{color:#c9c9d0}
+/* phone */
+.phone{width:min(290px,100%);margin-inline:auto;border-radius:42px;padding:1.5px;background:var(--iris);background-size:220% 100%;animation:sheen 9s ease-in-out infinite alternate;box-shadow:0 40px 120px -30px rgba(150,140,255,.4)}
+@keyframes sheen{to{background-position:100% 0}}
+.screen{background:#050506;border-radius:41px;padding:20px 16px 22px;display:grid;gap:11px}
+.bar{display:flex;justify-content:space-between;font-size:.72rem;color:var(--mute);padding:0 .3rem}
+.b{max-width:86%;padding:10px 13px;border-radius:18px;font-size:.86rem;line-height:1.4}
+.in{background:#1c1c20;border-bottom-left-radius:6px}
+.ai{border:1px solid var(--line);border-radius:18px;padding:12px;background:#0d0d10;font-size:.8rem;color:#cfcfd6;display:grid;gap:8px}
+.ai b{color:var(--ink)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-size:.7rem;border:1px solid var(--line);border-radius:99px;padding:.2rem .6rem;color:var(--mute)}
+.chip.on{background:#fff;color:#000;border-color:#fff;font-weight:700}
+.sug{background:linear-gradient(120deg,rgba(127,216,255,.16),rgba(255,179,225,.16));border:1px solid rgba(185,164,255,.35);border-radius:14px;padding:10px 12px;color:var(--ink);font-size:.85rem}
+.why{font-size:.74rem;color:var(--mute);line-height:1.45}
+/* problem */
+.prob .w{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+.prob p+p{margin-top:1rem}
+.quote{margin-top:2.2rem;border-left:2px solid #b9a4ff;padding-left:1.2rem;font-size:clamp(1.3rem,3vw,1.8rem);font-weight:800;font-style:italic;letter-spacing:-.02em;line-height:1.2}
+/* features */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;margin-top:3rem}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:26px;padding:1.1rem 1.1rem 1.6rem;display:flex;flex-direction:column;gap:1.3rem}
+.mock{border-radius:18px;background:#050506;border:1px solid var(--line);padding:14px;display:grid;gap:9px;font-size:.8rem;min-height:250px;align-content:center}
+.card h3{font-size:1.05rem;letter-spacing:.02em;text-transform:uppercase;padding:0 .4rem}
+.card p{color:var(--mute);padding:0 .4rem;font-size:.95rem}
+.opt{border-radius:12px;padding:9px 11px;border:1px solid var(--line);display:grid;gap:3px}
+.opt s{color:#85858e}
+.opt.use{border-color:rgba(127,216,255,.5);background:rgba(127,216,255,.07)}
+.tag{font-size:.68rem;font-weight:700;color:var(--mute)}
+.use .tag{color:#7fd8ff}
+.meter{display:grid;gap:5px}
+.meter div{height:8px;border-radius:9px;background:#1c1c20;overflow:hidden}
+.meter i{display:block;height:100%;border-radius:9px;background:var(--iris)}
+.meter span{display:flex;justify-content:space-between;color:#c9c9d0}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.tile{aspect-ratio:3/4;border-radius:11px;background:linear-gradient(160deg,#1d1d23,#0c0c0f);border:1px solid var(--line);display:flex;align-items:flex-end;padding:7px;font-size:.68rem;color:#c9c9d0;line-height:1.2}
+.tile.ok{border-color:rgba(127,216,255,.5)}
+.tile.no{border-color:rgba(255,179,225,.55)}
+.note{color:var(--mute);font-size:.82rem;margin-top:1.2rem}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;margin-top:3rem;counter-reset:s}
+.step{border-top:1px solid var(--line);padding-top:1.3rem;counter-increment:s}
+.step:before{content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--iris);color:#000;font-weight:800;margin-bottom:1rem}
+.step h3{font-size:1.25rem;margin-bottom:.5rem}
+.step p{color:var(--mute)}
+/* why */
+.list{margin-top:2.5rem;border-top:1px solid var(--line)}
+.list div{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;padding:1.3rem 0;border-bottom:1px solid var(--line)}
+.list b{font-size:clamp(1.05rem,2.2vw,1.35rem);font-style:italic;letter-spacing:-.01em}
+.list span{color:var(--mute)}
+/* offer */
+.perks{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin:3rem 0 2rem}
+.perk{background:var(--panel);border:1px solid var(--line);border-top:2px solid #b9a4ff;border-radius:20px;padding:1.4rem}
+.perk:nth-child(2){border-top-color:#7fd8ff}.perk:nth-child(3){border-top-color:#ffb3e1}.perk:nth-child(4){border-top-color:#ffe0b8}
+.perk h3{font-size:.95rem;text-transform:uppercase;letter-spacing:.02em;margin-bottom:.6rem}
+.perk p{color:var(--mute);font-size:.92rem}
+.offer .btn{width:fit-content}
+/* final */
+.final{text-align:center;border-top:1px solid var(--line)}
+.final h2,.final .lead,.final .signup,.final .done{margin-inline:auto}
+.final .lead{margin:1rem auto 2rem}
+.final .ck{text-align:left}
+/* footer + legal */
+footer{border-top:1px solid var(--line);padding:2rem 0 5rem;color:var(--mute);font-size:.88rem}
+footer .w{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;align-items:center}
+footer img{height:16px;opacity:.9}
+footer nav{display:flex;gap:1.4rem}
+.legal{padding:3rem 0;border-top:1px solid var(--line);color:var(--mute);max-width:70ch}
+.legal h2{font-size:1.5rem;color:var(--ink);margin-bottom:.8rem}
+/* sticky */
+.stk{position:fixed;left:0;right:0;bottom:0;padding:.7rem 1.2rem calc(.7rem + env(safe-area-inset-bottom));background:rgba(0,0,0,.85);backdrop-filter:blur(14px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .25s;display:none;z-index:9}
+.stk.on{transform:none}
+.stk .btn{width:100%}
+@media(max-width:860px){
+.hero .w,.prob .w{grid-template-columns:1fr;gap:2.5rem}
+.cards,.steps{grid-template-columns:1fr}
+.perks{grid-template-columns:1fr 1fr}
+.list div{grid-template-columns:1fr;gap:.3rem}
+.stk{display:block}
+}
+@media(max-width:520px){.row{flex-direction:column}.signup button{width:100%}.perks{grid-template-columns:1fr}.pill{font-size:.72rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="w nav">
+  <a href="#top" aria-label="GAME MAX home"><img src="logo.png" alt="GAME MAX" width="157" height="22"></a>
+  <span class="pill"><i></i>Early access</span>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="w">
+    <div>
+      <h1>Stop guessing. Start understanding the game.</h1>
+      <p class="lead">Your personal AI dating strategist. Master conversations, understand attraction and become better at dating.</p>
+      <div class="slot" id="heroForm"></div>
+      <p class="fine">Join the early access list and unlock exclusive founding-member benefits.</p>
+    </div>
+    <div class="phone" role="img" aria-label="Preview: GAME MAX analyzing a conversation and suggesting a reply">
+      <div class="screen">
+        <div class="bar"><span>Conversation analysis</span><span>Preview</span></div>
+        <div class="b in">honestly my week has been chaos 😅 work is insane</div>
+        <div class="ai">
+          <span><b>The read:</b> She's opening up, but keeping it light. Don't try to fix it. Match her tone and make it easy to share more.</span>
+          <div class="chips"><span class="chip on">Playful</span><span class="chip">Supportive</span><span class="chip">Direct</span></div>
+        </div>
+        <div class="sug">Chaos week survivor. What's the one thing that actually went right?</div>
+        <p class="why"><b style="color:#fff">Why it works:</b> It acknowledges her, stays relaxed and invites something positive instead of more venting.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="prob">
+  <div class="w">
+    <h2>There's more to dating than knowing what to text.</h2>
+    <div>
+      <p class="lead">Copying a line from an AI doesn't teach you why it works. The next conversation is just as confusing as the last, and you're asking for another message.</p>
+      <p class="lead">GAME MAX is a strategic co-pilot. It reads the situation, explains what's going on and helps you make better decisions, so you get better over time.</p>
+      <p class="quote">Don't just get better texts. Get better at dating.</p>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="w">
+    <h2>Three tools. One goal: you, at your best.</h2>
+    <div class="cards">
+      <article class="card">
+        <div class="mock" aria-hidden="true">
+          <div class="b in">we should hang out this week 😊</div>
+          <div class="opt"><span class="tag">Generic</span><s>hey what are you up to?? 😊</s></div>
+          <div class="opt use"><span class="tag">Natural</span>Thursday works. Coffee or cocktails, your pick?</div>
+          <span class="why">Specific, easy to say yes to, no pressure.</span>
+        </div>
+        <h3>Master the conversation</h3>
+        <p>Paste a chat or upload a screenshot. Get replies that fit the situation, plus the reasoning behind each one.</p>
+      </article>
+      <article class="card">
+        <div class="mock" aria-hidden="true">
+          <b>Lesson: Rapport vs. tension</b>
+          <div class="meter"><span>Rapport</span><div><i style="width:72%"></i></div></div>
+          <div class="meter"><span>Tension</span><div><i style="width:38%"></i></div></div>
+          <span class="why">Comfort keeps her talking. Playfulness keeps it interesting. Notice which one is missing, then adjust.</span>
+          <span class="chip" style="width:fit-content">Next: Reading interest</span>
+        </div>
+        <h3>Understand the game</h3>
+        <p>Learn how attraction, flirting and communication work, in plain language you can use without the app.</p>
+      </article>
+      <article class="card">
+        <div class="mock" aria-hidden="true">
+          <div class="tiles"><div class="tile ok">Photo 1<br>Keep</div><div class="tile no">Photo 2<br>Swap</div><div class="tile ok">Photo 3<br>Keep</div></div>
+          <div class="opt"><span class="tag">Before</span><s>Just a guy who likes gym and travel</s></div>
+          <div class="opt use"><span class="tag">After</span>Cooks badly, travels well. Ask me about Lisbon.</div>
+        </div>
+        <h3>Optimize your profile</h3>
+        <p>Get honest feedback on photos, bio and first impression, with concrete fixes you can apply today.</p>
+      </article>
+    </div>
+    <p class="note">Product previews are illustrative. GAME MAX is in development.</p>
+  </div>
+</section>
+
+<section>
+  <div class="w">
+    <h2>How it works</h2>
+    <div class="steps">
+      <div class="step"><h3>Share your situation</h3><p>Paste a conversation, upload a screenshot or add a profile.</p></div>
+      <div class="step"><h3>Get your analysis</h3><p>Receive personalized AI analysis and strategic advice for your exact situation.</p></div>
+      <div class="step"><h3>Learn and take action</h3><p>Understand what's happening, apply it and get better with every conversation.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="w">
+    <h2>More than another AI reply generator.</h2>
+    <div class="list">
+      <div><b>Context over copy-paste pickup lines</b><span>Every suggestion starts from your actual conversation.</span></div>
+      <div><b>Strategy over random responses</b><span>You see the options and the reasoning, then you choose.</span></div>
+      <div><b>Understanding over dependency</b><span>The goal is that you need the app less over time.</span></div>
+      <div><b>Natural communication over robotic messages</b><span>Replies that sound like you on a good day.</span></div>
+      <div><b>Long-term improvement over temporary assistance</b><span>Lessons and feedback that carry into every future conversation.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="offer">
+  <div class="w">
+    <h2>Get ahead before everyone else.</h2>
+    <p class="lead" style="margin-top:1rem">Join the GAME MAX early access list and secure exclusive founding-member benefits.</p>
+    <div class="perks">
+      <div class="perk"><h3>Priority early access</h3><p>Be among the first to try GAME MAX.</p></div>
+      <div class="perk"><h3>50 free AI credits</h3><p>Get 50 free credits when the app launches.</p></div>
+      <div class="perk"><h3>Exclusive launch discount</h3><p>Receive a special founding-member offer.</p></div>
+      <div class="perk"><h3>Free dating strategy guide</h3><p>Get access to exclusive dating insights and practical advice.</p></div>
+    </div>
+    <a class="btn" href="#join">GET EARLY ACCESS</a>
+    <p class="note">These are launch benefits. GAME MAX is not available yet.</p>
+  </div>
+</section>
+
+<section class="final" id="join">
+  <div class="w">
+    <h2>Your next level starts here.</h2>
+    <p class="lead">Join the early access list and be ready when GAME MAX launches.</p>
+    <div class="slot" id="finalForm"></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="w">
+    <span><img src="logo.png" alt="GAME MAX" width="115" height="16"> &nbsp; © 2026</span>
+    <nav aria-label="Legal"><a href="#privacy">Privacy policy</a><a href="#imprint">Imprint</a></nav>
+  </div>
+</footer>
+
+<div class="w">
+  <section class="legal" id="privacy" style="padding:3rem 0">
+    <h2>Privacy policy</h2>
+    <p>[PLACEHOLDER – replace before launch.] Your privacy policy must name the data controller, explain that email addresses are collected to send GAME MAX launch and product updates, name EmailOctopus as the email service provider, state the legal basis (consent, Art. 6(1)(a) GDPR), the storage period and the rights of users, including withdrawing consent at any time.</p>
+  </section>
+  <section class="legal" id="imprint" style="padding:3rem 0">
+    <h2>Imprint</h2>
+    <p>[PLACEHOLDER – replace before launch.] Add the provider details required in Germany under § 5 DDG (name, postal address, contact email, and any registration details that apply). Intentionally left blank.</p>
+  </section>
+</div>
+
+<div class="stk" id="stk"><a class="btn" href="#join">GET EARLY ACCESS</a></div>
+
+<template id="tpl">
+  <form class="signup" novalidate>
+    <div class="row">
+      <input name="email" type="email" inputmode="email" autocomplete="email" placeholder="Enter your email address" aria-label="Email address" required>
+      <button type="submit">GET EARLY ACCESS</button>
+    </div>
+    <label class="ck"><input type="checkbox" name="consent"><span>I agree to receive GAME MAX launch and product updates by email and can unsubscribe at any time. See the <a href="#privacy">privacy policy</a>.</span></label>
+    <input class="hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <p class="msg" role="status" aria-live="polite"></p>
+  </form>
+</template>
+
+<script>
+// Endpoint of the serverless function that talks to EmailOctopus (see functions/api/subscribe.js)
+const ENDPOINT = '/api/subscribe';
+
+const tpl = document.getElementById('tpl');
+const slots = [...document.querySelectorAll('.slot')];
+let busy = false, done = false;
+
+slots.forEach(s => s.appendChild(tpl.content.cloneNode(true)));
+
+const success = (status) => {
+  const d = document.createElement('div');
+  d.className = 'done';
+  d.setAttribute('role', 'status');
+  const pending = String(status || '').toLowerCase() === 'pending';
+  d.innerHTML = '<h3>You\u2019re on the list.</h3><p>' + (pending
+    ? 'One more step: we\u2019ve sent you an email. Please click the confirmation link to activate your spot. Your founding-member benefits are reserved once you confirm.'
+    : 'Your founding-member benefits are reserved. Keep an eye on your inbox for updates and your early-access invitation.') + '</p>';
+  return d;
+};
+const fail = (el, t) => { el.className = 'msg err'; el.textContent = t; };
+
+slots.forEach(slot => {
+  const f = slot.querySelector('form');
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (busy || done) return;
+    const msg = f.querySelector('.msg'), btn = f.querySelector('button');
+    const email = f.email.value.trim();
+    msg.className = 'msg'; msg.textContent = '';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return fail(msg, 'Please enter a valid email address.');
+    if (!f.consent.checked) return fail(msg, 'Please tick the box to confirm you want to receive updates.');
+    busy = true; btn.disabled = true; btn.textContent = 'Joining…';
+    try {
+      const r = await fetch(ENDPOINT, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ email, consent: true, company: f.company.value })
+      });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok || !d.ok) throw new Error('failed');
+      done = true;
+      slots.forEach(s => s.replaceChildren(success(d.status)));
+      document.getElementById('stk').remove();
+    } catch (_) {
+      busy = false; btn.disabled = false; btn.textContent = 'GET EARLY ACCESS';
+      fail(msg, 'We couldn\u2019t add you to the list. Please check your connection and try again in a moment.');
+    }
+  });
+});
+
+// Mobile sticky CTA: show only while no signup form is on screen
+const stk = document.getElementById('stk');
+if (stk && 'IntersectionObserver' in window) {
+  const visible = new Set();
+  const io = new IntersectionObserver(es => {
+    es.forEach(en => en.isIntersecting ? visible.add(en.target) : visible.delete(en.target));
+    stk.classList.toggle('on', visible.size === 0 && scrollY > 300);
+  });
+  slots.forEach(s => io.observe(s));
+  addEventListener('scroll', () => stk.classList.toggle('on', visible.size === 0 && scrollY > 300), { passive: true });
+}
+</script>
+</body>
+</html>
